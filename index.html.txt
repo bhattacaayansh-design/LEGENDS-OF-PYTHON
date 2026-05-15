@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Legends of Python - Web Edition</title>
+<style>
+body {
+    background: black;
+    color: white;
+    font-family: monospace;
+    text-align: center;
+}
+
+button {
+    margin: 5px;
+    padding: 10px;
+    background: purple;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#screen {
+    margin-top: 20px;
+    padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>⚔️ LEGENDS OF PYTHON ⚔️</h1>
+
+<div id="screen"></div>
+
+<div id="buttons"></div>
+
+<script>
+let state = {
+    name: "Warrior",
+    hp: 300,
+    gold: 1000,
+    level: 1,
+    domainMeter: 0,
+    equippedSword: "Wooden Sword",
+    inventory: ["Wooden Sword", "Potion"]
+};
+
+function render() {
+    document.getElementById("screen").innerHTML = `
+        <p>Name: ${state.name}</p>
+        <p>HP: ${state.hp}</p>
+        <p>Gold: ${state.gold}</p>
+        <p>Level: ${state.level}</p>
+        <p>Domain: ${state.domainMeter}/100</p>
+    `;
+
+    document.getElementById("buttons").innerHTML = `
+        <button onclick="fight()">Fight</button>
+        <button onclick="heal()">Heal</button>
+        <button onclick="rollDomain()">Roll Domain</button>
+    `;
+}
+
+function fight() {
+    let damage = Math.floor(Math.random() * 50 + 20);
+    state.domainMeter += 20;
+
+    let enemyHp = 200;
+
+    enemyHp -= damage;
+
+    if (enemyHp <= 0) {
+        state.gold += 100;
+        state.level += 1;
+        alert("Enemy defeated!");
+    }
+
+    render();
+}
+
+function heal() {
+    state.hp += 50;
+    if (state.hp > 300) state.hp = 300;
+    render();
+}
+
+function rollDomain() {
+    if (state.gold < 1000) {
+        alert("Not enough gold!");
+        return;
+    }
+
+    state.gold -= 1000;
+
+    let roll = Math.random();
+
+    if (roll < 0.1) {
+        alert("🔥 LEGENDARY DOMAIN!");
+    } else {
+        alert("Normal domain obtained");
+    }
+
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>

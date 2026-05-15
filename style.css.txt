@@ -1,0 +1,60 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: radial-gradient(circle, #0a0a0a, black);
+  color: white;
+}
+
+.ui {
+  display: flex;
+  height: 100vh;
+}
+
+/* PANELS */
+.panel {
+  padding: 20px;
+}
+
+.left, .right {
+  width: 22%;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+}
+
+.center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  text-align: center;
+}
+
+/* BUTTONS */
+button {
+  display: block;
+  margin: 10px 0;
+  padding: 12px;
+  width: 100%;
+  background: purple;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: magenta;
+}
+
+/* DOMAIN FLASH */
+.flash {
+  animation: flash 0.3s;
+}
+
+@keyframes flash {
+  0% { background: black; }
+  50% { background: purple; }
+  100% { background: black; }
+}

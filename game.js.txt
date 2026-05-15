@@ -1,0 +1,162 @@
+let player = {
+  name: "Warrior",
+  hp: 300,
+  maxHp: 300,
+  gold: 1000,
+  level: 1,
+  xp: 0,
+  domainMeter: 0,
+  domain: "Void Collapse"
+};
+
+let enemy = {
+  name: "Goblin",
+  hp: 150,
+  damage: 25,
+  reward: 100
+};
+
+// ================= DOMAINS =================
+const domains = {
+  "Void Collapse": [300, 500],
+  "Frozen Hell": [1000, 1500],
+  "Malevolent Shrine": [1800, 2500],
+  "Solar Catastrophe": [2200, 3000],
+  "Timecell Moon Palace": [2500, 4000],
+  "Abyssal Monarch": [5000, 8000],
+  "Incomplete Shrine Domain": [4000, 7000],
+  "Infinite Void Awakened Domain": [6000, 9000]
+};
+
+// ================= ENEMIES =================
+const enemies = [
+  { name: "Goblin", hp: 150, damage: 25, reward: 100 },
+  { name: "Dark Samurai", hp: 500, damage: 60, reward: 500 },
+  { name: "Shadow Beast", hp: 900, damage: 100, reward: 1200 },
+  { name: "Ancient Dragon", hp: 2000, damage: 200, reward: 5000 }
+];
+
+// ================= UI =================
+function updateUI() {
+  document.getElementById("hp").innerText =
+    `HP: ${player.hp}/${player.maxHp}`;
+
+  document.getElementById("gold").innerText =
+    `Gold: ${player.gold}`;
+
+  document.getElementById("level").innerText =
+    `Level: ${player.level}`;
+
+  document.getElementById("domainMeter").innerText =
+    `Domain: ${player.domainMeter}%`;
+
+  document.getElementById("domain").innerText =
+    player.domain;
+}
+
+function log(text) {
+  document.getElementById("log").innerText = text;
+}
+
+// ================= ENEMY SPAWN =================
+function spawnEnemy() {
+  enemy = enemies[Math.floor(Math.random() * enemies.length)];
+  enemy.hp = enemy.hp;
+
+  log(`⚠ ${enemy.name} appears!`);
+  updateUI();
+}
+
+// ================= FIGHT =================
+function fight() {
+  let dmg = Math.floor(Math.random() * 120) + 50;
+
+  enemy.hp -= dmg;
+  player.domainMeter += 20;
+
+  log(`⚔ You hit ${enemy.name} for ${dmg}`);
+
+  // enemy dead
+  if (enemy.hp <= 0) {
+    player.gold += enemy.reward;
+    player.level += 1;
+    player.xp += 100;
+
+    log(`🔥 ${enemy.name} defeated!`);
+
+    spawnEnemy();
+    updateUI();
+    return;
+  }
+
+  // enemy attack
+  let enemyHit = Math.floor(Math.random() * enemy.damage);
+  player.hp -= enemyHit;
+
+  log(`💀 ${enemy.name} hit you for ${enemyHit}`);
+
+  if (player.hp <= 0) {
+    player.hp = player.maxHp;
+    log("💀 YOU DIED — Respawning...");
+  }
+
+  updateUI();
+}
+
+// ================= DOMAIN =================
+function useDomain() {
+  if (player.domainMeter < 100) {
+    log("❌ Domain not ready!");
+    return;
+  }
+
+  let range = domains[player.domain];
+  let dmg =
+    Math.floor(Math.random() * (range[1] - range[0])) + range[0];
+
+  enemy.hp -= dmg;
+  player.domainMeter = 0;
+
+  log(`🌌 DOMAIN: ${player.domain} deals ${dmg}`);
+
+  document.body.classList.add("flash");
+  setTimeout(() => document.body.classList.remove("flash"), 300);
+
+  if (enemy.hp <= 0) {
+    player.gold += enemy.reward;
+    log(`🔥 ${enemy.name} erased by domain!`);
+    spawnEnemy();
+  }
+
+  updateUI();
+}
+
+// ================= DOMAIN ROLL =================
+function rollDomain() {
+  const list = Object.keys(domains);
+
+  player.domain = list[Math.floor(Math.random() * list.length)];
+
+  log(`🎲 Rolled: ${player.domain}`);
+  updateUI();
+}
+
+// ================= SAVE / LOAD =================
+function saveGame() {
+  localStorage.setItem("save", JSON.stringify(player));
+  log("💾 Game Saved!");
+}
+
+function loadGame() {
+  let data = localStorage.getItem("save");
+
+  if (data) {
+    player = JSON.parse(data);
+    log("📂 Save Loaded!");
+  }
+}
+
+// ================= START GAME =================
+spawnEnemy();
+updateUI();
+loadGame();
